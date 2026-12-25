@@ -64,9 +64,9 @@ The ledger stores a rules snapshot. Later `check --out output-february` uses tha
 
 ## What the browser version adds
 
-![Bill review sheet with the generated source-row preview, original cells and category actions](docs/screenshot-review.png)
+![Review of one ledger row: its original cells beside the reviewed values, with confirm, category and exclude actions](docs/screenshot-review.png)
 
-- **Overview** — a reconciliation panel that shows where every input row went, partition cards and a searchable, sortable source ledger. Selecting a row opens its original cells and a generated source-row preview. The full review queue retains workload filters, and Export runs the six in-tab checks.
+- **Overview** — a reconciliation panel that shows where every input row went, partition cards and a searchable, sortable source ledger. Selecting a row opens its original cells beside the reviewed values, with the fields that need attention marked. The full review queue retains workload filters, and Export runs the six in-tab checks.
 - **Bills / Change log** — both tables sort by their column headers and filter from one row above them; **Duplicates** shows each excluded or possible duplicate next to the row it repeats. Every value carries a provenance chip (`src A:6`) that links back to the source sheet and row; 1,004 build-time changes plus your own decisions are logged with the rule that caused them.
 - **Needs review** — a keyboard-driven queue (`j`/`k`, `a` confirm, `c` category, `d` duplicate, `x` exclude, `u` undo). Every decision is undoable and written to the change log; "also add rule" turns one decision into a rule and shows how many rows it affects first.
 - **Rules** — alias → category rules and the high-amount threshold; edits show their impact (rows re-categorised, flagged, un-flagged) before you apply them.
