@@ -107,7 +107,7 @@ function render() {
   document.querySelector('.duplicates').style.flex = rec.counts.duplicate;
   document.querySelector('.unreadable').style.flex = rec.counts.unparseable;
   for (const status of ['all', 'duplicate', 'unparseable']) document.querySelector(`[data-sheet="${status}"] span`).textContent = status === 'all' ? records.length : rec.counts[status];
-  document.querySelector('.row-accounting').setAttribute('aria-label', `${records.length} rows: ${rec.counts.clean} kept, ${rec.counts.duplicate} duplicates, ${rec.counts.unparseable} unreadable, ${rec.counts.excluded} exclusions`);
+  document.querySelector('.row-accounting').setAttribute('aria-label', `${records.length} rows: ${rec.counts.clean} kept, ${rec.counts.duplicate} duplicates, ${rec.counts.unparseable} incomplete, ${rec.counts.excluded} exclusions`);
   const kept = records.filter(record=>record.status==='clean'&&!record.excluded);
   const excluded = records.filter(record=>record.excluded);
   const keptTile = document.querySelectorAll('.tieout > div')[1];

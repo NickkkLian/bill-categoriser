@@ -6,7 +6,7 @@ For people reviewing inconsistent bill exports: normalise merchants, separate ex
 
 **[Try the live demo](https://nickkklian.github.io/bill-categoriser/?demo=1)** · [Open the sample workbook](output/cleaned-bills.xlsx) · [Inspect its ledger](output/ledger.json)
 
-The bundled sample is synthetic: **125 input rows = 114 retained + 3 exact duplicates + 8 unparseable**, and every value links back to its source sheet and row.
+The bundled sample is synthetic: **125 input rows = 114 retained + 3 exact duplicates + 8 incomplete**, and every value links back to its source sheet and row.
 
 [![Bill Bench with reconciled row counts, a review action and the source ledger](docs/screenshot-overview.png)](https://nickkklian.github.io/bill-categoriser/?demo=1)
 
@@ -41,7 +41,7 @@ python3 -B demo.py check
 | --- | ---: | ---: |
 | Retained in Bills | 114 | 131,711.27 |
 | Exact duplicates excluded | 3 | 6,256.65 |
-| Unable to parse completely | 8 | 5,884.89 |
+| Incomplete | 8 | 5,884.89 |
 | All input rows | 125 | 143,852.81 |
 
 Four input amounts are unknown; they are kept out of the arithmetic, never treated as zero. `131,711.27 + 6,256.65 + 5,884.89 = 143,852.81` is asserted by `check`, by the browser's own checks card, and by the workbook's reconciliation formula.
@@ -99,7 +99,7 @@ flowchart LR
 2. Amounts are integer cents. Supported amounts are CAD; dates accept only explicit year-first formats or a named month. `03/04/2025` is rejected because the source does not define a day/month order.
 3. Merchant classification is an exact alias map. Unknown merchants become `Uncategorised` and require review. The optional LLM step never changes that: it produces suggestions, and a person accepts or dismisses each one.
 4. An exact duplicate needs invoice ID, normalised merchant, date and cents to match. A different invoice ID with the same merchant, date and cents is retained and flagged as a possible duplicate. Fuzzy matching is deliberately not attempted.
-5. A source row belongs to exactly one of `clean`, `duplicate` or `unparseable`. `clean` means structurally parseable, not approved for posting. Missing dates still contribute their known amounts to the control total. In the browser, a reviewer can additionally mark a row `excluded`; the export then adds an "Excluded by reviewer" line so the control total still reconciles.
+5. A source row belongs to exactly one of `clean`, `duplicate` or `unparseable` (shown as “Incomplete” in the browser). `clean` means structurally parseable, not approved for posting. Missing dates still contribute their known amounts to the control total. In the browser, a reviewer can additionally mark a row `excluded`; the export then adds an "Excluded by reviewer" line so the control total still reconciles.
 6. Formula-like merchant text is stored as a literal string and never becomes an executable Excel formula. Input cells containing actual formulas are rejected.
 7. The workbook is produced by filling bundled, pre-formatted XLSX templates with a small standard-library OOXML reader/writer; the writer uses stored ZIP members and fixed metadata so rebuilds are byte-for-byte identical.
 
